@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { Button } from 'antd';
+import { Button, message } from 'antd';
+import { useNavigate } from 'react-router-dom';
 import CustomInput from '../../components/common/Input/CustomInput';
 import CustomDropdown from '../../components/common/Dropdown/CustomDropdown';
+import { register, login } from '../../services/authService';
 
 interface RegistrationFormData {
     name: string;
@@ -12,6 +14,8 @@ interface RegistrationFormData {
 }
 
 const Registration = () => {
+    const navigate = useNavigate();
+    const [loading, setLoading] = useState(false);
     const [formData, setFormData] = useState<RegistrationFormData>({
         name: '',
         email: '',
@@ -21,7 +25,7 @@ const Registration = () => {
     });
 
     const userRoleItems = [
-        { label: 'normal user', value: 'normal' },
+        { label: 'normal user', value: 'user' },
         { label: 'admin user', value: 'admin' },
     ];
 
@@ -39,9 +43,39 @@ const Registration = () => {
         }));
     };
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        console.log('Form submitted:', formData);
+
+        if (!formData.userRole) {
+            message.error('Please select a user role');
+            return;
+        }
+
+        setLoading(true);
+        const result = await register(
+            formData.name,
+            formData.email,
+            formData.address,
+            formData.password,
+            formData.userRole
+        );
+
+        if (result.success) {
+            // Auto-login after successful registration
+            const loginResult = await login(formData.email, formData.password);
+
+            if (loginResult.success) {
+                message.success('Registration successful!');
+                navigate('/');
+            } else {
+                message.success('Registration successful! Please login.');
+                navigate('/login');
+            }
+        } else {
+            message.error(result.error || 'Registration failed');
+        }
+
+        setLoading(false);
     };
 
     return (
@@ -104,9 +138,21 @@ const Registration = () => {
                             htmlType="submit"
                             className="w-full mt-6"
                             size="large"
+                            loading={loading}
                         >
                             Submit
                         </Button>
+
+                        <div className="text-center mt-4">
+                            <span className="text-gray-600">Already have an account? </span>
+                            <Button
+                                type="link"
+                                onClick={() => navigate('/login')}
+                                className="p-0"
+                            >
+                                Login here
+                            </Button>
+                        </div>
                     </form>
                 </div>
             </div>

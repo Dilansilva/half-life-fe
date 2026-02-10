@@ -52,3 +52,39 @@ export const login = async (
 export const logout = (): void => {
     clearAuth();
 };
+
+// Register function
+export const register = async (
+    name: string,
+    email: string,
+    address: string,
+    password: string,
+    userType: string
+): Promise<{ success: boolean; error?: string }> => {
+    const { data, error } = await apiClient.post<{ message: string }>(
+        '/users/register',
+        {
+            name,
+            email,
+            address,
+            password,
+            user_type: userType,
+        }
+    );
+
+    if (error) {
+        return {
+            success: false,
+            error: error.message,
+        };
+    }
+
+    if (data) {
+        return { success: true };
+    }
+
+    return {
+        success: false,
+        error: 'Unexpected error occurred',
+    };
+};
