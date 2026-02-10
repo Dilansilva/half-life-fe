@@ -67,3 +67,23 @@ export const getUserShipments = async (): Promise<Shipment[]> => {
         }, 500);
     });
 };
+
+export const getAllShipments = async (): Promise<Shipment[]> => {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve([...MOCK_SHIPMENTS]);
+        }, 500);
+    });
+};
+
+export const updateShipmentStatus = async (id: string, status: ShipmentStatus): Promise<void> => {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            const shipment = MOCK_SHIPMENTS.find(s => s.id === id);
+            if (shipment) {
+                shipment.status = status;
+            }
+            resolve();
+        }, 500);
+    });
+};
