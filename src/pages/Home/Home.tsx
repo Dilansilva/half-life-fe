@@ -1,20 +1,26 @@
+import { useState } from 'react';
 import { Button } from 'antd';
+import { useNavigate } from 'react-router-dom';
+import ShipmentModal from '../../components/common/ShipmentModal/ShipmentModal';
 
 const Home = () => {
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const navigate = useNavigate();
+
     const handleShipmentCreation = () => {
-        console.log('Navigate to Shipment Creation');
+        setIsModalOpen(true);
     };
 
     const handleShipmentTracking = () => {
-        console.log('Navigate to Shipment Tracking');
+        navigate('/tracking');
     };
 
     const handleUserDashboard = () => {
-        console.log('Navigate to User Dashboard');
+        navigate('/dashboard');
     };
 
     const handleAdminDashboard = () => {
-        console.log('Navigate to Admin Dashboard');
+        navigate('/admin/dashboard');
     };
 
     return (
@@ -30,6 +36,7 @@ const Home = () => {
                         size="large"
                         block
                         onClick={handleShipmentCreation}
+                        className="bg-blue-600 hover:bg-blue-700"
                     >
                         Shipment Creation
                     </Button>
@@ -62,6 +69,11 @@ const Home = () => {
                     </Button>
                 </div>
             </div>
+
+            <ShipmentModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+            />
         </div>
     );
 };
