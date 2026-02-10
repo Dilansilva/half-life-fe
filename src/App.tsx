@@ -6,15 +6,23 @@ import Tracking from './pages/Tracking/Tracking';
 
 import UserDashboard from './pages/UserDashboard/UserDashboard';
 import AdminDashboard from './pages/AdminDashboard/AdminDashboard';
+import Login from './pages/Login/Login';
+import Registration from './pages/Registration/Registration';
+import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/tracking" element={<Tracking />} />
-      <Route path="/dashboard" element={<UserDashboard />} />
-      <Route path="/admin/dashboard" element={<AdminDashboard />} />
+      {/* Public Routes */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/registration" element={<Registration />} />
+
+      {/* Protected Routes */}
+      <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+      <Route path="/tracking" element={<ProtectedRoute><Tracking /></ProtectedRoute>} />
+      <Route path="/dashboard" element={<ProtectedRoute><UserDashboard /></ProtectedRoute>} />
+      <Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
     </Routes>
   )
 }
