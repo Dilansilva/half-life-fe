@@ -9,6 +9,7 @@ import AdminDashboard from './pages/AdminDashboard/AdminDashboard';
 import Login from './pages/Login/Login';
 import Registration from './pages/Registration/Registration';
 import ProtectedRoute from './components/ProtectedRoute';
+import AdminRoute from './components/AdminRoute';
 
 function App() {
 
@@ -22,7 +23,9 @@ function App() {
       <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
       <Route path="/tracking" element={<ProtectedRoute><Tracking /></ProtectedRoute>} />
       <Route path="/dashboard" element={<ProtectedRoute><UserDashboard /></ProtectedRoute>} />
-      <Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+
+      {/* Admin Only Routes */}
+      <Route path="/admin/dashboard" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
     </Routes>
   )
 }
