@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { Button } from 'antd';
+import { Button, message } from 'antd';
+import { useNavigate, useLocation } from 'react-router-dom';
 import CustomInput from '../../components/common/Input/CustomInput';
+import { login } from '../../services/authService';
 
 interface LoginFormData {
     email: string;
@@ -8,21 +10,43 @@ interface LoginFormData {
 }
 
 const Login = () => {
+    const navigate = useNavigate();
+    const location = useLocation();
     const [formData, setFormData] = useState<LoginFormData>({
         email: '',
         password: ''
     });
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string>('');
+
+    // Get the intended destination from location state
+    const from = (location.state as { from?: string })?.from || '/';
 
     const handleChange = (field: keyof LoginFormData) => (e: React.ChangeEvent<HTMLInputElement>) => {
         setFormData(prev => ({
             ...prev,
             [field]: e.target.value
         }));
+        // Clear error when user starts typing
+        if (error) setError('');
     };
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        console.log('Login submitted:', formData);
+        setLoading(true);
+        setError('');
+
+        const result = await login(formData.email, formData.password);
+
+        setLoading(false);
+
+        if (result.success) {
+            message.success('Login successful!');
+            // Redirect to intended destination or home page
+            navigate(from, { replace: true });
+        } else {
+            setError(result.error || 'Login failed. Please try again.');
+        }
     };
 
     return (
@@ -51,13 +75,21 @@ const Login = () => {
                         required
                     />
 
+                    {error && (
+                        <div className="text-red-500 text-sm text-center">
+                            {error}
+                        </div>
+                    )}
+
                     <Button
                         type="primary"
                         htmlType="submit"
                         className="w-full mt-6"
                         size="large"
+                        loading={loading}
+                        disabled={loading}
                     >
-                        Submit
+                        {loading ? 'Signing in...' : 'Submit'}
                     </Button>
                 </form>
             </div>

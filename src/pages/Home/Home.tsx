@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from 'antd';
 import { useNavigate } from 'react-router-dom';
 import ShipmentModal from '../../components/common/ShipmentModal/ShipmentModal';
+import { logout } from '../../services/authService';
 
 const Home = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -23,11 +24,16 @@ const Home = () => {
         navigate('/admin/dashboard');
     };
 
+    const handleLogout = () => {
+        logout();
+        navigate('/login');
+    };
+
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50">
             <div className="w-full max-w-md p-8 bg-white rounded-lg shadow-md">
                 <h1 className="text-3xl font-bold text-center mb-8 text-gray-800">
-                    Welcome
+                    Welcome to half-life courrier service
                 </h1>
 
                 <div className="flex flex-col gap-4">
@@ -66,6 +72,17 @@ const Home = () => {
                         onClick={handleAdminDashboard}
                     >
                         Admin Dashboard
+                    </Button>
+
+                    <Button
+                        type="default"
+                        size="large"
+                        block
+                        onClick={handleLogout}
+                        className="mt-4 border-red-500 text-red-500 hover:bg-red-50"
+                        danger
+                    >
+                        Logout
                     </Button>
                 </div>
             </div>
