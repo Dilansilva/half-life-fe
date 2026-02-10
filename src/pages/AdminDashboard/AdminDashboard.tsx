@@ -54,8 +54,8 @@ const AdminDashboard: React.FC = () => {
         },
         {
             title: 'Sender',
-            dataIndex: 'senderIndex',
-            key: 'senderIndex',
+            dataIndex: 'senderName',
+            key: 'senderName',
             render: (text) => <span className="text-gray-500">{text}</span>,
         },
         {
@@ -65,8 +65,8 @@ const AdminDashboard: React.FC = () => {
         },
         {
             title: 'Address',
-            dataIndex: 'recipientAddress',
-            key: 'recipientAddress',
+            dataIndex: 'senderAddress',
+            key: 'senderAddress',
             ellipsis: true,
         },
         {

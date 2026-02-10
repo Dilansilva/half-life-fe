@@ -82,6 +82,13 @@ export const apiClient = {
             body: JSON.stringify(body),
         }),
 
+    patch: <T>(endpoint: string, body?: unknown, options?: RequestInit) =>
+        apiRequest<T>(endpoint, {
+            ...options,
+            method: 'PATCH',
+            body: JSON.stringify(body),
+        }),
+
     delete: <T>(endpoint: string, options?: RequestInit) =>
         apiRequest<T>(endpoint, { ...options, method: 'DELETE' }),
 };

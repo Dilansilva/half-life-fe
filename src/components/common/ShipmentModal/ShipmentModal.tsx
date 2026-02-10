@@ -1,8 +1,10 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Button } from 'antd';
+import { Button, message } from 'antd';
 import CustomInput from '../Input/CustomInput';
+import { createShipment } from '../../../services/shipmentService';
+import { getUser } from '../../../utils/authUtils';
 
 interface ShipmentModalProps {
     isOpen: boolean;
@@ -14,10 +16,18 @@ const ShipmentModal = ({ isOpen, onClose }: ShipmentModalProps) => {
     const [recipientAddress, setRecipientAddress] = useState('');
     const [shipmentDetails, setShipmentDetails] = useState('');
     const [errors, setErrors] = useState<{ [key: string]: string }>({});
+    const [loading, setLoading] = useState(false);
+    const [senderName, setSenderName] = useState('');
+    const [senderAddress, setSenderAddress] = useState('');
 
-    // Mock sender details
-    const senderName = "John Doe";
-    const senderAddress = "123 Sender St, Sender City";
+    useEffect(() => {
+        // Get sender details from stored user data
+        const user = getUser();
+        if (user) {
+            setSenderName(user.name);
+            setSenderAddress(user.address);
+        }
+    }, []);
 
     if (!isOpen) return null;
 
@@ -31,22 +41,29 @@ const ShipmentModal = ({ isOpen, onClose }: ShipmentModalProps) => {
         return Object.keys(newErrors).length === 0;
     };
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         if (validate()) {
-            const shipmentData = {
-                senderName,
-                senderAddress,
+            setLoading(true);
+
+            const result = await createShipment(
                 recipientName,
                 recipientAddress,
-                shipmentDetails,
-            };
-            console.log('Shipment Created:', shipmentData);
-            onClose();
-            // Reset form
-            setRecipientName('');
-            setRecipientAddress('');
-            setShipmentDetails('');
-            setErrors({});
+                shipmentDetails
+            );
+
+            setLoading(false);
+
+            if (result.success) {
+                message.success(`Shipment created successfully! Tracking number: ${result.trackingNumber}`);
+                onClose();
+                // Reset form
+                setRecipientName('');
+                setRecipientAddress('');
+                setShipmentDetails('');
+                setErrors({});
+            } else {
+                message.error(result.error || 'Failed to create shipment');
+            }
         }
     };
 
@@ -103,10 +120,16 @@ const ShipmentModal = ({ isOpen, onClose }: ShipmentModalProps) => {
                 </div>
 
                 <div className="flex justify-end gap-3 mt-8">
-                    <Button onClick={onClose} size="large">
+                    <Button onClick={onClose} size="large" disabled={loading}>
                         Cancel
                     </Button>
-                    <Button type="primary" onClick={handleSubmit} size="large">
+                    <Button
+                        type="primary"
+                        onClick={handleSubmit}
+                        size="large"
+                        loading={loading}
+                        disabled={loading}
+                    >
                         Create Shipment
                     </Button>
                 </div>

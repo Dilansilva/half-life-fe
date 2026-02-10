@@ -1,12 +1,22 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from 'antd';
 import { useNavigate } from 'react-router-dom';
 import ShipmentModal from '../../components/common/ShipmentModal/ShipmentModal';
 import { logout } from '../../services/authService';
+import { getUser } from '../../utils/authUtils';
 
 const Home = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isAdmin, setIsAdmin] = useState(false);
     const navigate = useNavigate();
+
+    useEffect(() => {
+        // Check if user is admin
+        const user = getUser();
+        if (user && user.user_type === 'admin') {
+            setIsAdmin(true);
+        }
+    }, []);
 
     const handleShipmentCreation = () => {
         setIsModalOpen(true);
@@ -65,14 +75,16 @@ const Home = () => {
                         User Dashboard
                     </Button>
 
-                    <Button
-                        type="primary"
-                        size="large"
-                        block
-                        onClick={handleAdminDashboard}
-                    >
-                        Admin Dashboard
-                    </Button>
+                    {isAdmin && (
+                        <Button
+                            type="primary"
+                            size="large"
+                            block
+                            onClick={handleAdminDashboard}
+                        >
+                            Admin Dashboard
+                        </Button>
+                    )}
 
                     <Button
                         type="default"
