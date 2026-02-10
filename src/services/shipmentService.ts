@@ -59,3 +59,11 @@ export const searchShipments = async (query: string): Promise<Shipment[]> => {
         }, 500); // Simulate network delay
     });
 };
+
+export const getUserShipments = async (): Promise<Shipment[]> => {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve(MOCK_SHIPMENTS);
+        }, 500);
+    });
+};
