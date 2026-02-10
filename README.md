@@ -1,73 +1,237 @@
-# React + TypeScript + Vite
+# Half-Life Shipment Tracking System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack shipment tracking application with user authentication, admin dashboard, and real-time shipment status management.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Frontend
+- **React** 19.2.0 with TypeScript
+- **Vite** 8.0 (Build tool)
+- **React Router** 7.13 (Routing)
+- **Ant Design** 6.2 (UI Components)
+- **Tailwind CSS** 4.1 (Styling)
 
-## React Compiler
+### Backend
+- **Node.js** with TypeScript
+- **Express** 5.2 (Web framework)
+- **PostgreSQL** (Database)
+- **JWT** (Authentication)
+- **bcrypt** (Password hashing)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Prerequisites
 
-## Expanding the ESLint configuration
+Before you begin, ensure you have the following installed:
+- **Node.js** (v18 or higher)
+- **npm** (v9 or higher)
+- **PostgreSQL** (v14 or higher)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project Structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+half-life/
+├── half-life-fe/          # Frontend application
+│   ├── src/
+│   │   ├── components/    # Reusable components
+│   │   ├── pages/         # Page components
+│   │   ├── services/      # API services
+│   │   └── utils/         # Utility functions
+│   └── package.json
+└── half-life-be/          # Backend application
+    ├── src/
+    │   ├── routes/        # API routes
+    │   ├── middleware/    # Express middleware
+    │   ├── db/            # Database configuration
+    │   └── scripts/       # Database initialization
+    └── package.json
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Setup Instructions
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 1. Database Setup
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+#### Install PostgreSQL
+If you haven't installed PostgreSQL, download and install it from [postgresql.org](https://www.postgresql.org/download/).
+
+#### Create Database
+```bash
+# Connect to PostgreSQL
+psql -U postgres
+
+# Create database
+CREATE DATABASE "half-life";
+
+# Exit psql
+\q
 ```
+
+### 2. Backend Setup
+
+```bash
+# Navigate to backend directory
+cd half-life-be
+
+# Install dependencies
+npm install
+
+# Create .env file
+# Copy the following content to .env file:
+```
+
+Create a `.env` file in `half-life-be/` directory:
+
+```env
+PORT=3000
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=half-life
+DB_USER=postgres
+DB_PASSWORD=your_postgres_password
+JWT_SECRET=your_jwt_secret_key
+```
+
+> **Note**: Replace `your_postgres_password` with your actual PostgreSQL password and `your_jwt_secret_key` with a secure random string.
+
+#### Initialize Database Tables
+
+```bash
+# Run database initialization script
+npm run init-db
+```
+
+This will create the necessary tables (`users` and `shipments`).
+
+#### Start Backend Server
+
+```bash
+# Development mode (with auto-reload)
+npm run dev
+
+# Production mode
+npm run build
+npm start
+```
+
+The backend server will start on `http://localhost:3000`.
+
+### 3. Frontend Setup
+
+```bash
+# Navigate to frontend directory (from project root)
+cd half-life-fe
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+The frontend application will start on `http://localhost:5173` (or another port if 5173 is in use).
+
+## Running the Application
+
+### Start Both Servers
+
+You'll need **two terminal windows**:
+
+**Terminal 1 - Backend:**
+```bash
+cd half-life-be
+npm run dev
+```
+
+**Terminal 2 - Frontend:**
+```bash
+cd half-life-fe
+npm run dev
+```
+
+### Access the Application
+
+Open your browser and navigate to:
+- **Frontend**: http://localhost:5173
+- **Backend API**: http://localhost:3000/api
+
+## Features
+
+### User Features
+- User registration with role selection (user/admin)
+- User authentication with JWT
+- Create new shipments
+- Track shipments by ID
+- View personal shipment dashboard
+
+### Admin Features
+- View all shipments from all users
+- Update shipment status (Shipping Soon, Shipped, Out for Delivery, Delivered)
+- Admin-only dashboard access
+
+## API Endpoints
+
+### Authentication
+- `POST /api/users/register` - Register new user
+- `POST /api/users/login` - User login
+
+### Shipments
+- `POST /api/shipments/create` - Create new shipment (authenticated)
+- `GET /api/shipments/:id` - Get shipment by ID
+- `GET /api/dashboard` - Get user's shipments (authenticated)
+- `GET /api/dashboard/admin` - Get all shipments (admin only)
+- `PATCH /api/shipments/:id/status` - Update shipment status (admin only)
+
+## Default User Accounts
+
+After running `npm run init-db`, you can create test accounts through the registration page or use the API directly.
+
+## Troubleshooting
+
+### Database Connection Issues
+- Verify PostgreSQL is running: `pg_isready`
+- Check database credentials in `.env` file
+- Ensure database exists: `psql -U postgres -l`
+
+### Port Already in Use
+- Backend: Change `PORT` in `.env` file
+- Frontend: Vite will automatically suggest an alternative port
+
+### Module Not Found Errors
+```bash
+# Clear node_modules and reinstall
+rm -rf node_modules package-lock.json
+npm install
+```
+
+## Development Scripts
+
+### Frontend
+```bash
+npm run dev      # Start development server
+npm run build    # Build for production
+npm run preview  # Preview production build
+npm run lint     # Run ESLint
+```
+
+### Backend
+```bash
+npm run dev      # Start development server with auto-reload
+npm run build    # Compile TypeScript to JavaScript
+npm start        # Start production server
+npm run init-db  # Initialize database tables
+```
+
+## Environment Variables
+
+### Backend (.env)
+| Variable | Description | Example |
+|----------|-------------|---------|
+| PORT | Server port | 3000 |
+| DB_HOST | Database host | localhost |
+| DB_PORT | Database port | 5432 |
+| DB_NAME | Database name | half-life |
+| DB_USER | Database user | postgres |
+| DB_PASSWORD | Database password | password |
+| JWT_SECRET | JWT secret key | your_secret_key |
+
+## License
+
+This project is private and not licensed for public use.
